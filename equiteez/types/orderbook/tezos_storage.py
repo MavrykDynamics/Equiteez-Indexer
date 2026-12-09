@@ -46,6 +46,7 @@ class CurrencyLedger(BaseModel):
     tokenContractAddress: str
     tokenId: str
     decimals: str
+    isPaused: bool
 
 
 class TotalOrderFulfilled(BaseModel):

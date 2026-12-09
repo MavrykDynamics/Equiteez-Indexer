@@ -1,5 +1,6 @@
 contracts:
-  # basenet deployment (2026-09-18, launchpad 2026-09-28): permit generation
+  # basenet deployment (2026-09-18): permit generation. Orderbooks, launchpad and
+  # the quote token were redeployed on 2026-12-08.
   super_admin_watcher:
     kind: tezos
     code_hash: KT1BoViNv2NYU5a4zCUfV87EqYRwuk82V1H1
@@ -17,19 +18,23 @@ contracts:
 
   orderbook_watcher:
     kind: tezos
-    code_hash: KT1BjnZec6FGSm3g2ZnDmL7dGfBQTj4yy4yh
+    # 2026-12-08 orderbook code (currency records carry isPaused). The September
+    # orderbooks (KT1BjnZe… and the rest) have a different code hash and are no
+    # longer matched.
+    code_hash: KT1NqVALR1WQo8LWtrSt3sY4AYpq65hG5KnF
     typename: orderbook
 
   launchpad_watcher:
     kind: tezos
-    code_hash: KT1U6KXwy8vduoq86HBjGp9m2Czc8rZM85MN
+    # Same code as the September launchpad KT1U6KXw…, so both are matched.
+    code_hash: KT1GRZrH63eLQk1SZP1uhk2THMZ2ZTjZCo7g
     typename: launchpad
 
-  # Bridge wUSDT (Sep-24 bridge): the "USDT" currency of the orderbooks and the
-  # launchpad sale options
+  # Bridge wUSDT (2026-12-07 bridge): the "USDT" currency of the orderbooks and
+  # the launchpad sale options
   quote_token:
     kind: tezos
-    address: KT1Pn5Zpx1bJx5H51btk92pfwvUMCKtp2Q2v
+    address: KT1FhZmvucwzh7p4unyS6memW5hkpUivMmFA
     typename: quote_token
 
   # dodo_mav:

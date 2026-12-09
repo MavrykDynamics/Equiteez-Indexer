@@ -21,3 +21,4 @@ class SetCurrencyParameter(BaseModel):
     name: str
     decimals: str
     token: Token
+    isPaused: bool

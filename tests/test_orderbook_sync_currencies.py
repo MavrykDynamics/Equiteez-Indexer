@@ -26,7 +26,10 @@ def storage(token_id: str = "0", decimals: str = "6") -> SimpleNamespace:
     return SimpleNamespace(
         currencyLedger={
             "usdt": CurrencyLedger(
-                tokenContractAddress=USDT, tokenId=token_id, decimals=decimals
+                tokenContractAddress=USDT,
+                tokenId=token_id,
+                decimals=decimals,
+                isPaused=False,
             )
         }
     )
