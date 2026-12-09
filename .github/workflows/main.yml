@@ -20,13 +20,15 @@ permissions:
   contents: read
 
 env:
+  # Same patch release as the Dockerfile. actions/setup-python has no 3.12.4 build
+  # for ubuntu-26.04 (ubuntu-latest), so the Python jobs pin ubuntu-24.04.
   PYTHON_VERSION: '3.12.4'
   POETRY_VERSION: '1.8.4'
 
 jobs:
   lint:
     name: Lint (ruff)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16
@@ -61,7 +63,7 @@ jobs:
 
   types:
     name: init-types (no drift)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -87,7 +89,7 @@ jobs:
 
   config:
     name: config validate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
